@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/MJKWoolnough/httpembed/actions/workflows/go-checks.yml/badge.svg)](https://github.com/MJKWoolnough/httpembed/actions)
 [![Go Reference](https://pkg.go.dev/badge/vimagination.zapto.org/httpembed.svg)](https://pkg.go.dev/vimagination.zapto.org/httpembed)
-[![Go Report Card](https://goreportcard.com/badge/vimagination.zapto.org/httpembed)](https://goreportcard.com/report/vimagination.zapto.org/httpembed)
 
 --
     import "vimagination.zapto.org/httpembed"
