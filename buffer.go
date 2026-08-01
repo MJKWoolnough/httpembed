@@ -30,19 +30,22 @@ type buffers struct {
 	modTime                  time.Time
 }
 
-func (b *buffers) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	var (
-		br          *bytes.Reader
-		requestGzip requestGzip
-	)
+var encs = []httpencoding.Encoding{"gzip", ""}
 
-	if !httpencoding.HandleEncoding(r, &requestGzip) {
+func (b *buffers) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	var br *bytes.Reader
+
+	enc, ok := httpencoding.Negotiate(r, encs...)
+	if !ok {
 		httpencoding.InvalidEncoding(w)
 
 		return
 	}
 
-	if requestGzip {
+	if enc == "" {
+		br = bytes.NewReader(b.uncompressed)
+	} else {
+
 		w.Header().Add("Content-Encoding", "gzip")
 
 		br = bytes.NewReader(b.compressed)
@@ -50,8 +53,6 @@ func (b *buffers) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			ResponseWriter: w,
 			size:           int64(len(b.compressed)),
 		}
-	} else {
-		br = bytes.NewReader(b.uncompressed)
 	}
 
 	http.ServeContent(w, r, b.name, b.modTime, br)
