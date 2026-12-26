@@ -1,5 +1,5 @@
 // Package httpembed aids with handling compressed 'embed' buffers and FSs, turning them into HTTP Handlers.
-package httpembed // import "vimagination.zapto.org/python"
+package httpembed
 
 import (
 	"bytes"
@@ -11,18 +11,6 @@ import (
 
 	"vimagination.zapto.org/httpencoding"
 )
-
-type requestGzip bool
-
-func (r *requestGzip) Handle(enc httpencoding.Encoding) bool {
-	if enc == "gzip" || httpencoding.IsWildcard(enc) && !httpencoding.IsDisallowedInWildcard(enc, "gzip") {
-		*r = true
-
-		return true
-	}
-
-	return enc == "" || httpencoding.IsWildcard(enc) && !httpencoding.IsDisallowedInWildcard(enc, "")
-}
 
 type buffers struct {
 	name                     string
